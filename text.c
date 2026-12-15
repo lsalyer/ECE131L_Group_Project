@@ -22,8 +22,8 @@ void printText(char arr[], int size, int line, int del, int w, char a){
             //Print the current line
             for(int j = start; j < end; j++){
                 printf("%c", arr[j]);
-                //Delay based on preference to give typing effect
-                for(int a = 0; a < del * 10000000; a++){}
+                fflush(stdout);
+                for (int a = 0; a < del * 10000000; a++) {}
             }
             //We now set the start index to the index position after the current line's new line character
             start = ++end;
@@ -33,7 +33,8 @@ void printText(char arr[], int size, int line, int del, int w, char a){
         changePos(line, getAlignment(arr, size, w, a));
         for(int i = 0; i < size; i++){
             printf("%c", arr[i]);
-            for(int a = 0; a < del * 10000000; a++){}
+            fflush(stdout);
+            for (int a = 0; a < del * 10000000; a++) {}
         }
     }
 }
@@ -109,16 +110,12 @@ int getAlignment(char arr[], int size, int w, char a){
     switch(a){
         case 'c':
             return alignCenter(arr, size, w);
-            break;
         case 'l':
             return alignLeft(arr, size, w);
-            break;
         case 'r':
             return alignRight(arr, size, w);
-            break;
         default:
-            //Determine what to do if invalid entry
-            break;
+            return alignCenter(arr, size, w);   // unknown letter: fall back to centered
     }
 }
 
@@ -133,19 +130,18 @@ int numLines(char arr[], int size){
 
 //Determines the end of a line within a multiline character array
 int nextLine(char arr[], int size, int start){
-    for(int i = start; i < size; i++){
-        if(arr[i] == '\n'){
-            return i;
-        } else if (i == size) {
+    for (int i = start; i < size; i++) {
+        if (arr[i] == '\n') {
             return i;
         }
     }
+    return size;
 }
 
 void userInfo(Player *p){
     int startCol = gWidth - 24;
     int tasksComp = tasksComplete(p);
-    int percentComp = (((float)tasksComp / NUM_CHECK) * 100);
+    int percentComp = (((float)tasksComp / PROG_COUNT) * 100);
     boxBorder(24, 14, 4, gWidth - 26);
     changePos(5, startCol);
     printf("Player:");
@@ -165,7 +161,7 @@ void userInfo(Player *p){
     changePos(11, startCol);
     printf("Inventory[%d]:", numItems(p));
     for (int i = 0; i < MAX_ITEM; i++){
-        if (p->items[i] != ""){
+        if (strcmp(p->items[i], "") != 0) {
            changePos(i + 12, gWidth - 24); 
            printf("%s", p->items[i]);
         }
@@ -216,7 +212,7 @@ int getInput(int min, int max){
 
 int progressNum(Player *p){
     int progress = 0;
-    for (int i = 0; i < NUM_CHECK; i++){
+    for (int i = 0; i < PROG_COUNT; i++){
         if (p->progress_check[i] == true){
             progress++;
         }

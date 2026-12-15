@@ -1,8 +1,9 @@
 #include "ui.h"
 #include "logic.h"
+#include "game_state.h"
 
 void printWallOne(Player *p){
-    if(!p->progress_check[15]){
+    if(!p->progress_check[PROG_BED]){
         bedImage();
         char text[] = "There is a bed against this wall.\n" 
         "The sheets hang off the side all the way to\n"

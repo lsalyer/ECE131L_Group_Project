@@ -5,11 +5,12 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include "ui.h"
+#include "game_state.h"
 
 #define DELAY 4
 #define MENU_MIN 1
 #define MENU_MAX 5
-#define NUM_CHECK 18
+//#define NUM_CHECK 18    // I took out and replaced NUM_CHECK with PROG_COUNT from header file game_state.h
 #define MAX_LEN 10
 #define MAX_ITEM 5
 #define MAX_NAME 20
@@ -17,7 +18,7 @@
 
 typedef struct {
     char name[MAX_NAME];
-    bool progress_check[NUM_CHECK];
+    bool progress_check[PROG_COUNT];
     char items[MAX_ITEM][MAX_LEN]; //First bracket is the the amount of Items. The second is the max len of char.    
 } Player;
 

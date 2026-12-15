@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include "ui.h"
 #include "logic.h"
+#include "game_state.h"
 
 void addItem(Player *p, char *s) {
     for (int i = 0; i < MAX_ITEM; i++) {
@@ -38,7 +39,7 @@ int numItems(Player *p){
 
 int tasksComplete(Player *p){
     int complete = 0;
-    for(int i = 0; i < NUM_CHECK; i++){
+    for(int i = 0; i < PROG_COUNT; i++){
         if(p->progress_check[i] == true){
             complete++;
         }
@@ -83,7 +84,7 @@ Player* createPlayer(char name[]) {
     strcpy(pptr->name, name); //Takes the usrs name and passes string value to p1.name.
     
     // This loop turns all bools to false in p1.progress_check[]
-    for (int i = 0; i < NUM_CHECK; i++) {
+    for (int i = 0; i < PROG_COUNT; i++) {
         pptr->progress_check[i] = false;
     }
     
